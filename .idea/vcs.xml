@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="VcsDirectoryMappings">
+    <mapping directory="$PROJECT_DIR$" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/licencias" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/medico-app" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/portal-paciente" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/validador-aseguradora" vcs="Git" />
+  </component>
+</project>

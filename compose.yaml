@@ -1,17 +1,48 @@
 services:
+  consumer-test:
+    build:
+      context: ./consumer-tests
+    volumes:
+      - ./pacts:/pacts
   licencias:
     build:
       context: ./licencias
-      dockerfile: Dockerfile
     environment:
       POSTGRES_HOST: ${POSTGRES_HOST}
       POSTGRES_PORT: ${POSTGRES_PORT}
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB}
+      PORT: ${PORT}
     depends_on:
       - database-contract-with-pact-medical
-
+  portal-paciente:
+    build:
+      context: ./portal-paciente
+    depends_on:
+      - licencias
+    environment:
+      PROVIDER_HOST: licencias
+      PROVIDER_PORT: ${PORT}
+  validador-aseguradora:
+    build:
+      context: ./validador-aseguradora
+    environment:
+      PROVIDER_HOST: licencias
+      PROVIDER_PORT: ${PORT}
+    depends_on:
+      - licencias
+  verify-licencias:
+    build:
+      context: ./licencias
+      dockerfile: Dockerfile.pact
+    environment:
+      PROVIDER_HOST: licencias
+      PROVIDER_PORT: ${PORT}
+    volumes:
+      - ./pacts:/pacts
+    depends_on:
+      - licencias
 
   database-contract-with-pact-medical:
     image: postgres:latest
